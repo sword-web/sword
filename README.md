@@ -64,6 +64,7 @@ impl UsersController {
 - [gRPC application with error handling](./examples/grpc)
 - [Events through in-memory and NATS transports](./examples/events)
 - [Scheduled jobs: cron, repeated and one-shot](./examples/jobs)
+- [Plugins: Redis cache and SQLx databases](./examples/plugins)
 
 ## Application Features
 

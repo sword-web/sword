@@ -8,7 +8,7 @@ use sqlx::{
 
 use sword::prelude::*;
 
-#[config(key = "postgress", required = false)]
+#[config(key = "postgres", required = false)]
 #[derive(Debug, Clone, Deserialize)]
 pub struct PostgresConfig {
     pub user: String,

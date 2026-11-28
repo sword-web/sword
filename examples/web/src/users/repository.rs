@@ -2,8 +2,8 @@ use std::sync::Arc;
 
 use uuid::Uuid;
 
-use plugins::sqlx_sqlite::SqliteDatabase;
 use sword::prelude::*;
+use sword_plugins_example::sqlx_sqlite::SqliteDatabase;
 
 use super::entity::User;
 use crate::shared::errors::AppResult;

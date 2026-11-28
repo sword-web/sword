@@ -3,9 +3,9 @@ pub mod shared;
 pub mod sse;
 pub mod users;
 
-use plugins::redis::RedisPlugin;
-use plugins::sqlx_sqlite::SqlxSqlitePlugin;
 use sword::prelude::*;
+use sword_plugins_example::redis::RedisPlugin;
+use sword_plugins_example::sqlx_sqlite::SqlxSqlitePlugin;
 
 use crate::{mailer::MailerModule, shared::SharedModule, sse::SseModule, users::UsersModule};
 

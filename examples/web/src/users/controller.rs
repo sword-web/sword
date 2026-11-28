@@ -1,6 +1,6 @@
 use std::sync::Arc;
 
-use plugins::redis::RedisCache;
+use sword_plugins_example::redis::RedisCache;
 use uuid::Uuid;
 
 use sword::events::*;

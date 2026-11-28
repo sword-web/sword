@@ -2722,18 +2722,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "19f132c84eca552bf34cab8ec81f1c1dcc229b811638f9d283dceabe58c5569e"
 
 [[package]]
-name = "plugins"
-version = "0.6.1"
-dependencies = [
- "redis",
- "serde",
- "serde_json",
- "sqlx",
- "sword",
- "tokio",
-]
-
-[[package]]
 name = "polyval"
 version = "0.6.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4227,11 +4215,11 @@ version = "0.1.0"
 dependencies = [
  "async-stream",
  "chrono",
- "plugins",
  "prost",
  "prost-types",
  "sqlx",
  "sword",
+ "sword-plugins-example",
  "thiserror",
  "tokio",
  "tonic",
@@ -4309,6 +4297,18 @@ dependencies = [
  "tonic",
  "tonic-prost",
  "tonic-prost-build",
+]
+
+[[package]]
+name = "sword-plugins-example"
+version = "0.1.0"
+dependencies = [
+ "redis",
+ "serde",
+ "serde_json",
+ "sqlx",
+ "sword",
+ "tokio",
 ]
 
 [[package]]
@@ -4398,10 +4398,10 @@ version = "0.1.0"
 dependencies = [
  "argon2",
  "async-stream",
- "plugins",
  "serde",
  "sqlx",
  "sword",
+ "sword-plugins-example",
  "thiserror",
  "tokio",
  "tracing",
