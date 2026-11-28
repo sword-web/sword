@@ -1,8 +1,8 @@
 mod shared;
 mod users;
 
-use plugins::sqlx_sqlite::SqlxSqlitePlugin;
 use sword::prelude::*;
+use sword_plugins_example::sqlx_sqlite::SqlxSqlitePlugin;
 
 use crate::{shared::SharedModule, users::UsersModule};
 

@@ -1,7 +1,7 @@
 use std::sync::Arc;
 
-use plugins::sqlx_sqlite::SqliteDatabase;
 use sword::prelude::*;
+use sword_plugins_example::sqlx_sqlite::SqliteDatabase;
 
 use crate::users::{User, UserView};
 

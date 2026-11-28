@@ -17,7 +17,7 @@ tracing = { workspace = true }
 uuid = { workspace = true, features = ["v4"] }
 
 chrono = { workspace = true }
-plugins = { path = "../plugins" }
+sword-plugins-example = { path = "../plugins" }
 
 [build-dependencies]
 tonic-prost-build = { workspace = true }

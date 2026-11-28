@@ -30,4 +30,4 @@ argon2 = { workspace = true }
 sqlx = { workspace = true }
 uuid = { workspace = true }
 
-plugins = { path = "../plugins" }
+sword-plugins-example = { path = "../plugins" }

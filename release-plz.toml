@@ -23,6 +23,11 @@ name = "sword-jobs-example"
 release = false
 
 [[package]]
+name = "sword-plugins-example"
+release = false
+publish = false
+
+[[package]]
 name = "sword-web-tests"
 release = false
 publish = false
