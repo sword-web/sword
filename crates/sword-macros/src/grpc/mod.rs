@@ -16,7 +16,7 @@ use crate::{
 pub use self::errors::derive_grpc_error;
 
 pub fn expand_controller(controller: &ControllerStruct) -> Result<TokenStream> {
-    let ControllerKind::Grpc { service } = &controller.kind else {
+    let ControllerKind::Grpc { server } = &controller.kind else {
         return Err(Error::custom("Expected a gRPC controller").with_span(&controller.span()));
     };
 
@@ -55,8 +55,8 @@ pub fn expand_controller(controller: &ControllerStruct) -> Result<TokenStream> {
                     }
                 })?;
 
-                let service = #tonic_async_interceptor::AsyncInterceptedService::new(
-                    service,
+                let server = #tonic_async_interceptor::AsyncInterceptedService::new(
+                    server,
                     move |req: #tonic::Request<()>| {
                         let interceptor = #Arc::clone(&interceptor);
 
@@ -85,8 +85,8 @@ pub fn expand_controller(controller: &ControllerStruct) -> Result<TokenStream> {
                     }
                 })?;
 
-                let service = #tonic_async_interceptor::AsyncInterceptedService::new(
-                    service,
+                let server = #tonic_async_interceptor::AsyncInterceptedService::new(
+                    server,
                     move |req: #tonic::Request<()>| {
                         let interceptor = #Arc::clone(&interceptor);
 
@@ -103,8 +103,8 @@ pub fn expand_controller(controller: &ControllerStruct) -> Result<TokenStream> {
         }
         InterceptorArgs::Expression(expr) => {
             quote! {
-                let service = #tonic_async_interceptor::AsyncInterceptedService::new(
-                    service,
+                let server = #tonic_async_interceptor::AsyncInterceptedService::new(
+                    server,
                     #expr,
                 );
             }
@@ -136,7 +136,7 @@ pub fn expand_controller(controller: &ControllerStruct) -> Result<TokenStream> {
                             },
                             context: {
                                 "controller_name" => #stringify!(#self_ty),
-                                "service" => #stringify!(#service),
+                                "server" => #stringify!(#server),
                             },
                             hints: ["Register the missing dependencies as providers or components"],
                             cause: e,
@@ -160,7 +160,7 @@ pub fn expand_controller(controller: &ControllerStruct) -> Result<TokenStream> {
                             reason: err,
                             context: {
                                 "controller_name" => #stringify!(#self_ty),
-                                "service" => #stringify!(#service),
+                                "server" => #stringify!(#server),
                             },
                             hints: ["Ensure the controller is built before registration"],
                             cause: err,
@@ -176,19 +176,19 @@ pub fn expand_controller(controller: &ControllerStruct) -> Result<TokenStream> {
                             reason: err,
                             context: {
                                 "controller_name" => #stringify!(#self_ty),
-                                "service" => #stringify!(#service),
+                                "server" => #stringify!(#server),
                             },
                             hints: ["Ensure gRPC body-limit settings are inserted into State before controller registration"],
                             cause: err,
                         }
                     })?;
 
-                    let service = <#service<#self_ty>>::new((*controller).clone())
+                    let server = <#server<#self_ty>>::new((*controller).clone())
                         .max_decoding_message_size(body_limit.max_decoding_message_size)
                         .max_encoding_message_size(body_limit.max_encoding_message_size);
                     #(#interceptor_wrappers)*
-                    registry.routes_builder_mut().add_service(service);
-                    registry.mark_service_registered_with_name(<#service<#self_ty> as #tonic::server::NamedService>::NAME);
+                    registry.routes_builder_mut().add_service(server);
+                    registry.mark_service_registered_with_name(<#server<#self_ty> as #tonic::server::NamedService>::NAME);
 
                     Ok(())
                 },

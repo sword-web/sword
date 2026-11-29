@@ -6,7 +6,7 @@ mod service;
 
 pub mod proto {
     tonic::include_proto!("users");
-    pub use user_service_server::*;
+    pub use user_grpc_service_server::*;
 }
 
 use sword::prelude::*;

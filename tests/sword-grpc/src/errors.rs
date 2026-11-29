@@ -28,7 +28,7 @@ enum TestGrpcError {
     Unavailable,
 }
 
-#[controller(kind = Controller::Grpc, service = proto::user_service_server::UserServiceServer)]
+#[controller(kind = Controller::Grpc, server = proto::user_service_server::UserServiceServer)]
 struct ErrorController;
 
 #[sword::grpc::async_trait]

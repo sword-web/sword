@@ -20,7 +20,7 @@ mod tests {
 
     // ---- gRPC controller ----------------------------------------------------
 
-    #[controller(kind = Controller::Grpc, service = PingServiceServer)]
+    #[controller(kind = Controller::Grpc, server = PingServiceServer)]
     struct PingController;
 
     #[async_trait]

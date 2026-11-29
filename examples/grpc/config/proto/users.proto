@@ -4,7 +4,7 @@ package users;
 
 import "google/protobuf/timestamp.proto";
 
-service UserService {
+service UserGrpcService {
   rpc ListUsers (ListUsersRequest) returns (ListUsersReply);
   rpc StreamUsers (StreamUsersRequest) returns (stream UserItem);
   rpc CreateUser (CreateUserRequest) returns (UserReply);

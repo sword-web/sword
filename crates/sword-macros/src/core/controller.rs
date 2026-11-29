@@ -19,7 +19,7 @@ pub enum ControllerKind {
         namespace: String,
     },
     Grpc {
-        service: Path,
+        server: Path,
     },
     Events {
         transport: Option<EventTransportKind>,
@@ -38,7 +38,7 @@ struct ControllerArgs {
     namespace: Option<LitStr>,
 
     #[darling(default)]
-    service: Option<Path>,
+    server: Option<Path>,
 
     #[darling(default)]
     transport: Option<Path>,
@@ -81,8 +81,8 @@ impl ControllerArgs {
 
         match name.as_str() {
             "Web" => {
-                if let Some(service) = &self.service {
-                    return Err(Error::custom("`service` is not valid for Web").with_span(service));
+                if let Some(server) = &self.server {
+                    return Err(Error::custom("`server` is not valid for Web").with_span(server));
                 }
 
                 if let Some(namespace) = &self.namespace {
@@ -126,9 +126,9 @@ impl ControllerArgs {
                     return Err(Error::custom("`path` is not valid for SocketIo").with_span(path));
                 }
 
-                if let Some(service) = &self.service {
+                if let Some(server) = &self.server {
                     return Err(
-                        Error::custom("`service` is not valid for SocketIo").with_span(service)
+                        Error::custom("`server` is not valid for SocketIo").with_span(server)
                     );
                 }
 
@@ -183,20 +183,21 @@ impl ControllerArgs {
                     );
                 }
 
-                let service = self.service.as_ref().ok_or_else(|| {
-                    Error::custom("Grpc requires `service`").with_span(&self.kind)
-                })?;
+                let server = self
+                    .server
+                    .as_ref()
+                    .ok_or_else(|| Error::custom("Grpc requires `server`").with_span(&self.kind))?;
 
                 #[cfg(feature = "grpc")]
                 {
                     Ok(ControllerKind::Grpc {
-                        service: service.clone(),
+                        server: server.clone(),
                     })
                 }
 
                 #[cfg(not(feature = "grpc"))]
                 {
-                    let _ = service;
+                    let _ = server;
 
                     Err(
                         Error::custom("Grpc controllers require enabling the `grpc` feature")
@@ -219,10 +220,10 @@ impl ControllerArgs {
                     );
                 }
 
-                if let Some(service) = &self.service {
+                if let Some(server) = &self.server {
                     return Err(
-                        Error::custom("`service` is not valid for Events Controllers")
-                            .with_span(service),
+                        Error::custom("`server` is not valid for Events Controllers")
+                            .with_span(server),
                     );
                 }
 
@@ -261,9 +262,9 @@ impl ControllerArgs {
                     );
                 }
 
-                if let Some(service) = &self.service {
-                    return Err(Error::custom("`service` is not valid for Jobs Controller")
-                        .with_span(service));
+                if let Some(server) = &self.server {
+                    return Err(Error::custom("`server` is not valid for Jobs Controller")
+                        .with_span(server));
                 }
 
                 if let Some(transport) = &self.transport {
