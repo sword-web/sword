@@ -32,7 +32,7 @@ impl InMemoryUsersService {
     }
 }
 
-#[controller(kind = Controller::Grpc, service = UserServiceServer)]
+#[controller(kind = Controller::Grpc, server = UserServiceServer)]
 struct UsersController;
 
 #[sword::grpc::async_trait]

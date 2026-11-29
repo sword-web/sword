@@ -54,7 +54,7 @@ impl OnRequestWithConfig<&'static str> for AuthWithConfigInterceptor {
     }
 }
 
-#[controller(kind = Controller::Grpc, service = SecureServiceServer)]
+#[controller(kind = Controller::Grpc, server = SecureServiceServer)]
 #[interceptor(RequireAuthHeaderInterceptor)]
 #[interceptor(AuthWithConfigInterceptor, config = "Bearer test-token")]
 struct SecureController;

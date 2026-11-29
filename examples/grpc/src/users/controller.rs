@@ -6,13 +6,12 @@ use tokio::time::{self, Duration};
 use sword::grpc::*;
 use sword::prelude::*;
 
-use crate::users::proto::UserService as UserServiceApi;
 use crate::{
     shared::{AuthInterceptor, LoggingInterceptor},
     users::{CreateUserDto, UpdateUserDto, UserService, proto::*},
 };
 
-#[controller(kind = Controller::Grpc, service = UserServiceServer)]
+#[controller(kind = Controller::Grpc, server = UserGrpcServiceServer)]
 #[interceptor(LoggingInterceptor, config = "UsersController")]
 #[interceptor(AuthInterceptor)]
 pub struct UsersController {
@@ -20,7 +19,7 @@ pub struct UsersController {
 }
 
 #[sword::grpc::async_trait]
-impl UserServiceApi for UsersController {
+impl UserGrpcService for UsersController {
     type StreamUsersStream = GrpcStream<UserItem>;
 
     async fn list_users(&self, _: Request<ListUsersRequest>) -> GrpcResult<ListUsersReply> {
