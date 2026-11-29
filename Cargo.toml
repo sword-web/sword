@@ -12,7 +12,7 @@ members = [
 ]
 
 [workspace.package]
-version = "0.6.1"
+version = "0.7.0"
 edition = "2024"
 rust-version = "1.95"
 description = "Server side application framework for Rust, built on top of the Tokio ecosystem, for web, Socket.IO, gRPC, events, jobs and more"
@@ -23,15 +23,15 @@ license = "MIT"
 
 [workspace.dependencies]
 sword = { path = "crates/sword", default-features = false }
-sword-core = { path = "crates/sword-core", version = "0.6.1" }
-sword-extra = { path = "crates/sword-extra", version = "0.6.1" }
-sword-macros = { path = "crates/sword-macros", version = "0.6.1" }
+sword-core = { path = "crates/sword-core", version = "0.7.0" }
+sword-extra = { path = "crates/sword-extra", version = "0.7.0" }
+sword-macros = { path = "crates/sword-macros", version = "0.7.0" }
 
-sword-events = { path = "crates/sword-events", version = "0.6.1" }
-sword-grpc = { path = "crates/sword-grpc", version = "0.6.1" }
-sword-jobs = { path = "crates/sword-jobs", version = "0.6.1" }
-sword-socketio = { path = "crates/sword-socketio", version = "0.6.1" }
-sword-web = { path = "crates/sword-web", version = "0.6.1" }
+sword-events = { path = "crates/sword-events", version = "0.7.0" }
+sword-grpc = { path = "crates/sword-grpc", version = "0.7.0" }
+sword-jobs = { path = "crates/sword-jobs", version = "0.7.0" }
+sword-socketio = { path = "crates/sword-socketio", version = "0.7.0" }
+sword-web = { path = "crates/sword-web", version = "0.7.0" }
 
 async-nats = "0.53.0"
 serde = { version = "1.0.219", features = ["derive"] }
