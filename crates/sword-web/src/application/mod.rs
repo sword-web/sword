@@ -48,27 +48,37 @@ impl WebApplication {
                     &self.config.host
                 };
 
-                // With both UIs enabled each gets its own sub-path under `/docs`.
-                let docs_route = if cfg!(feature = "scalar-ui") && cfg!(feature = "swagger-ui") {
-                    "/docs/swagger-ui and /docs/scalar-ui"
-                } else {
-                    "/docs"
-                };
+                // One UI owns `/docs`, with both enabled each gets `/docs/{ui}`
+                let docs_uis: &[(&str, &str)] =
+                    if cfg!(feature = "swagger-ui") && cfg!(feature = "scalar-ui") {
+                        &[
+                            ("swagger-ui", "/docs/swagger-ui"),
+                            ("scalar-ui", "/docs/scalar-ui"),
+                        ]
+                    } else if cfg!(feature = "swagger-ui") {
+                        &[("swagger-ui", "/docs")]
+                    } else {
+                        &[("scalar-ui", "/docs")]
+                    };
 
-                let docs_url = format!(
-                    "http://{}:{}{}{}",
+                let docs_base = format!(
+                    "http://{}:{}{}",
                     display_host,
                     self.config.port,
-                    self.config.router_prefix.as_deref().unwrap_or(""),
-                    docs_route
+                    self.config.router_prefix.as_deref().unwrap_or("")
                 );
 
-                tracing::info!(
-                    target: "sword.startup.app",
-                    docs_url = docs_url.as_str(),
-                    "Loaded {} OpenAPI spec file(s) for the API docs UI",
-                    cfg.spec_file_paths.len()
-                );
+                for (docs_ui, docs_route) in docs_uis {
+                    let docs_url = format!("{docs_base}{docs_route}");
+
+                    tracing::info!(
+                        target: "sword.startup.app",
+                        docs_ui,
+                        docs_url = docs_url.as_str(),
+                        "Loaded {} OpenAPI spec file(s) for the API docs UI",
+                        cfg.spec_file_paths.len()
+                    );
+                }
             }
         }
 
