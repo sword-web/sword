@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.0](https://github.com/sword-web/sword/compare/sword-web-v0.6.1...sword-web-v0.7.0) - 2026-11-29
+
+### Added
+
+- *(plugins)* rename example, add README and exclude from release
+- *(web)* add scalar-ui feature to serve OpenAPI specs with Scalar
+
+### Fixed
+
+- *(web)* log each OpenAPI docs UI URL separately
+- *(web)* serve scalar-ui with and without a trailing slash
+- *(web)* use axum fallbacks for router errors
+
+### Other
+
+- Update README.md
+- *(web)* use scalar_api_reference router and update docs paths
+- *(readme)* document the web-* features
+- *(toml)* format workspace and add CI checks
+- *(web)* [**breaking**] replace the layer stack with router access
+- *(web)* [**breaking**] remove `LayerStack` component
+- *(layers)* [**breaking**] move every layer into its engine
+
 ### Added
 
 - *(openapi)* add the `scalar-ui` feature to serve the OpenAPI specs with Scalar

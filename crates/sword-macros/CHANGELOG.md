@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.0](https://github.com/sword-web/sword/compare/sword-macros-v0.6.1...sword-macros-v0.7.0) - 2026-11-29
+
+### Added
+
+- *(plugins)* rename example, add README and exclude from release
+- *(web)* add scalar-ui feature to serve OpenAPI specs with Scalar
+- add plugin system and optional configs
+
+### Other
+
+- *(grpc)* [**breaking**] rename the controller service key to server
+- Update README.md
+- *(web)* use scalar_api_reference router and update docs paths
+- *(readme)* document the web-* features
+- *(toml)* format workspace and add CI checks
+
 ## [0.6.1](https://github.com/sword-web/sword/compare/sword-macros-v0.6.0...sword-macros-v0.6.1) - 2026-11-15
 
 ### Other
