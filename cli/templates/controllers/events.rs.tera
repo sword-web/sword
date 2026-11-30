@@ -1,0 +1,30 @@
+to: {{ to }}
+---
+{% if has_service %}use std::sync::Arc;
+
+use super::service::{{ service_type }};
+
+{% endif %}use serde::{Deserialize, Serialize};
+use sword::events::*;
+use sword::prelude::*;
+
+{% if local_event %}#[event(key = "{{ event_key }}")]
+#[derive(Debug, Serialize, Deserialize)]
+pub struct {{ event_type }} {
+    pub message: String,
+}
+{% else %}use {{ event_import }};
+{% endif %}
+#[controller(kind = Controller::Events)]
+{% if has_service %}pub struct {{ controller_type }} {
+    service: Arc<{{ service_type }}>,
+}{% else %}pub struct {{ controller_type }};{% endif %}
+
+impl {{ controller_type }} {
+{%- for handler in handlers %}
+    #[subscribe(key = "{{ handler.key }}", transport = EventTransport::Memory)]
+    async fn {{ handler.name }}(&self, _event: &{{ event_type }}) -> EventHandlerResult<()> {
+        {{ handler.body }}
+    }
+{%- endfor %}
+}
