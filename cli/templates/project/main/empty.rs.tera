@@ -1,0 +1,15 @@
+to: src/main.rs
+---
+mod shared;
+
+use shared::SharedModule;
+use sword::prelude::*;
+
+#[sword::main]
+async fn main() -> Result<(), Error> {
+    let application = Application::builder()?
+        .with_module::<SharedModule>()
+        .build()?;
+
+    application.run().await
+}

@@ -1,0 +1,60 @@
+to: src/{{ module }}/service.rs
+---
+use std::sync::Arc;
+
+use sword::prelude::*;
+
+use super::entity::{{ entity_type }};
+{% if errors %}use super::errors::{{ error_type }};
+{% endif %}use super::repository::{{ repository_type }};
+
+{% if errors %}use crate::shared::AppResult;
+
+{% endif %}#[injectable]
+pub struct {{ service_type }} {
+    repository: Arc<{{ repository_type }}>,
+}
+
+impl {{ service_type }} {
+{% if errors %}    pub async fn find_all(&self) -> AppResult<Vec<{{ entity_type }}>> {
+        todo!()
+    }
+
+    pub async fn find_by_id(&self, id: usize) -> AppResult<{{ entity_type }}> {
+        self.repository
+            .find_by_id(id)
+            .await?
+            .ok_or({{ error_type }}::NotFound { id }.into())
+    }
+
+    pub async fn create(&self, _entity: {{ entity_type }}) -> AppResult<{{ entity_type }}> {
+        todo!()
+    }
+
+    pub async fn update(&self, _id: usize, _entity: {{ entity_type }}) -> AppResult<{{ entity_type }}> {
+        todo!()
+    }
+
+    pub async fn delete(&self, _id: usize) -> AppResult<()> {
+        todo!()
+    }
+{% else %}    pub async fn find_all(&self) -> Vec<{{ entity_type }}> {
+        todo!()
+    }
+
+    pub async fn find_by_id(&self, _id: usize) -> Option<{{ entity_type }}> {
+        todo!()
+    }
+
+    pub async fn create(&self, _entity: {{ entity_type }}) -> {{ entity_type }} {
+        todo!()
+    }
+
+    pub async fn update(&self, _id: usize, _entity: {{ entity_type }}) -> Option<{{ entity_type }}> {
+        todo!()
+    }
+
+    pub async fn delete(&self, _id: usize) {
+        todo!()
+    }
+{% endif %}}

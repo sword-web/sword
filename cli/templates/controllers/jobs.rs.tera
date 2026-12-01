@@ -1,0 +1,24 @@
+to: {{ to }}
+---
+use std::time::Duration;
+{% if has_service %}
+use std::sync::Arc;
+
+use super::service::{{ service_type }};
+{% endif %}
+use sword::jobs::{JobScheduler, Uuid, cron, once, repeated};
+use sword::prelude::*;
+
+#[controller(kind = Controller::Jobs)]
+{% if has_service %}pub struct {{ controller_type }} {
+    service: Arc<{{ service_type }}>,
+}{% else %}pub struct {{ controller_type }};{% endif %}
+
+impl {{ controller_type }} {
+{%- for handler in handlers %}
+    #[{{ handler.schedule }}({{ handler.value }})]
+    async fn {{ handler.name }}(&self, _uuid: Uuid, _: JobScheduler) {
+        {{ handler.body }}
+    }
+{%- endfor %}
+}

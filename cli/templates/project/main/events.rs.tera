@@ -1,0 +1,27 @@
+to: src/main.rs
+---
+mod controller;
+mod event;
+mod shared;
+
+use controller::AppController;
+use shared::SharedModule;
+use sword::prelude::*;
+
+pub struct AppModule;
+
+impl Module for AppModule {
+    fn register_controllers(controllers: &ControllerRegistry) {
+        controllers.register::<AppController>();
+    }
+}
+
+#[sword::main]
+async fn main() -> Result<(), Error> {
+    let application = Application::builder()?
+        .with_module::<AppModule>()
+        .with_module::<SharedModule>()
+        .build()?;
+
+    application.run().await
+}
