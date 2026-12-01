@@ -1,0 +1,10 @@
+to: src/event.rs
+---
+use serde::{Deserialize, Serialize};
+use sword::events::*;
+
+#[event(key = "app.started")]
+#[derive(Debug, Serialize, Deserialize)]
+pub struct AppEvent {
+    pub message: String,
+}

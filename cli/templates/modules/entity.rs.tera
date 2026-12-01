@@ -1,0 +1,6 @@
+to: src/{{ module }}/entity.rs
+---
+pub struct {{ entity_type }} {
+    pub id: usize,
+    pub name: String,
+}

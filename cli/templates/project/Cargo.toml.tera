@@ -1,0 +1,23 @@
+to: Cargo.toml
+---
+[package]
+name = "{{ crate_name }}"
+version = "0.1.0"
+edition = "2024"
+
+[package.metadata.sword]
+project-type = "{{ project_type }}"
+
+[dependencies]
+sword = { version = "{{ sword_version }}", features = [{% for feature in features %}"{{ feature }}"{% if not loop.last %}, {% endif %}{% endfor %}] }
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", features = ["full"] }
+thiserror = "2"
+{% if project_type == "grpc" %}
+tonic = "0.14"
+tonic-prost = "0.14"
+prost = "0.14"
+
+[build-dependencies]
+tonic-prost-build = "0.14"
+{% endif %}

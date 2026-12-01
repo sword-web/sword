@@ -1,0 +1,16 @@
+to: src/shared/errors.rs
+---
+{% if http %}use sword::web::HttpError;
+{% endif %}{% if grpc %}use sword::grpc::GrpcError;
+{% endif %}use thiserror::Error;
+
+pub type AppResult<T> = Result<T, AppError>;
+
+#[derive(Debug, Error{% if http %}, HttpError{% endif %}{% if grpc %}, GrpcError{% endif %})]
+{% if http %}#[http_error(code = 500)]
+{% endif %}{% if grpc %}#[grpc_error(code = "internal", message = "Internal server error")]
+{% endif %}pub enum AppError {
+    {% if http %}#[http(code = 500)]
+    {% endif %}#[error("Internal server error")]
+    InternalError,
+}

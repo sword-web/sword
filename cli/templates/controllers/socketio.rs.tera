@@ -1,0 +1,22 @@
+to: {{ to }}
+---
+{% if has_service %}use std::sync::Arc;
+
+use super::service::{{ service_type }};
+
+{% endif %}use sword::prelude::*;
+use sword::socketio::*;
+
+#[controller(kind = Controller::SocketIo, namespace = "{{ path }}")]
+{% if has_service %}pub struct {{ controller_type }} {
+    service: Arc<{{ service_type }}>,
+}{% else %}pub struct {{ controller_type }};{% endif %}
+
+impl {{ controller_type }} {
+{%- for handler in handlers %}
+    #[on("{{ handler.event }}")]
+    async fn {{ handler.name }}(&self, socket: SocketContext) {
+        {{ handler.body }}
+    }
+{%- endfor %}
+}
