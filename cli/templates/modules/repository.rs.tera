@@ -1,0 +1,43 @@
+to: src/{{ module }}/repository.rs
+---
+use sword::prelude::*;
+
+use super::entity::{{ entity_type }};
+
+{% if errors %}use crate::shared::AppResult;
+
+{% endif %}#[injectable]
+pub struct {{ repository_type }};
+
+impl {{ repository_type }} {
+{% if errors %}    pub async fn find_all(&self) -> AppResult<Vec<{{ entity_type }}>> {
+        todo!()
+    }
+
+    pub async fn find_by_id(&self, _id: usize) -> AppResult<Option<{{ entity_type }}>> {
+        todo!()
+    }
+
+    pub async fn save(&self, _entity: &{{ entity_type }}) -> AppResult<()> {
+        todo!()
+    }
+
+    pub async fn delete(&self, _id: usize) -> AppResult<()> {
+        todo!()
+    }
+{% else %}    pub async fn find_all(&self) -> Vec<{{ entity_type }}> {
+        todo!()
+    }
+
+    pub async fn find_by_id(&self, _id: usize) -> Option<{{ entity_type }}> {
+        todo!()
+    }
+
+    pub async fn save(&self, _entity: &{{ entity_type }}) {
+        todo!()
+    }
+
+    pub async fn delete(&self, _id: usize) {
+        todo!()
+    }
+{% endif %}}

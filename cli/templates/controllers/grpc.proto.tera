@@ -1,0 +1,51 @@
+to: {{ proto }}
+---
+syntax = "proto3";
+
+package {{ package }};
+
+service {{ service }} {
+  rpc List (ListRequest) returns (ListReply);
+  rpc Get (GetRequest) returns (GetReply);
+  rpc Create (CreateRequest) returns (CreateReply);
+  rpc Update (UpdateRequest) returns (UpdateReply);
+  rpc Delete (DeleteRequest) returns (DeleteReply);
+}
+
+message {{ entity }} {
+  uint64 id = 1;
+}
+
+message ListRequest {}
+
+message ListReply {
+  repeated {{ entity }} items = 1;
+}
+
+message GetRequest {
+  uint64 id = 1;
+}
+
+message GetReply {
+  {{ entity }} item = 1;
+}
+
+message CreateRequest {}
+
+message CreateReply {
+  {{ entity }} item = 1;
+}
+
+message UpdateRequest {
+  uint64 id = 1;
+}
+
+message UpdateReply {
+  {{ entity }} item = 1;
+}
+
+message DeleteRequest {
+  uint64 id = 1;
+}
+
+message DeleteReply {}

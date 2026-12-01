@@ -1,0 +1,23 @@
+to: build.rs
+---
+use std::{env, path::PathBuf};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let out_dir = PathBuf::from(env::var("OUT_DIR")?);
+    let descriptor_path = out_dir.join("sword_descriptor_set.bin");
+
+    let protos = std::fs::read_dir("config/proto")?
+        .filter_map(Result::ok)
+        .map(|entry| entry.path())
+        .filter(|path| {
+            path.extension()
+                .is_some_and(|extension| extension == "proto")
+        })
+        .collect::<Vec<_>>();
+
+    tonic_prost_build::configure()
+        .file_descriptor_set_path(&descriptor_path)
+        .compile_protos(&protos, &[PathBuf::from("config/proto")])?;
+
+    Ok(())
+}

@@ -1,0 +1,22 @@
+to: {{ to }}
+---
+{% if has_service %}use std::sync::Arc;
+
+use super::service::{{ service_type }};
+
+{% endif %}use sword::prelude::*;
+use sword::web::*;
+
+#[controller(kind = Controller::Web, path = "{{ path }}")]
+{% if has_service %}pub struct {{ controller_type }} {
+    service: Arc<{{ service_type }}>,
+}{% else %}pub struct {{ controller_type }};{% endif %}
+
+impl {{ controller_type }} {
+{%- for handler in handlers %}
+    #[{{ handler.verb }}("{{ handler.path }}")]
+    async fn {{ handler.name }}(&self{% if handler.request %}, _: Request{% endif %}) -> WebResult {
+        {{ handler.body }}
+    }
+{%- endfor %}
+}

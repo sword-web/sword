@@ -1,0 +1,8 @@
+to: config/config.toml
+---
+[application]
+name = "{{ project_name }}"
+environment = "development"
+
+[events.memory]
+buffer_size = 1024
