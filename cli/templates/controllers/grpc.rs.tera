@@ -1,0 +1,30 @@
+to: {{ to }}
+---
+{% if local_proto %}mod proto {
+    tonic::include_proto!("{{ package }}");
+    pub use {{ server_module }}::*;
+}
+
+use proto::*;
+{% else %}use crate::proto::*;
+{% endif %}{% if has_service %}
+use std::sync::Arc;
+
+use super::service::{{ service_type }};
+{% endif %}
+use sword::grpc::*;
+use sword::prelude::*;
+
+#[controller(kind = Controller::Grpc, server = {{ service }}Server)]
+{% if has_service %}pub struct {{ controller_type }} {
+    service: Arc<{{ service_type }}>,
+}{% else %}pub struct {{ controller_type }};{% endif %}
+
+#[sword::grpc::async_trait]
+impl {{ service }} for {{ controller_type }} {
+{%- for method in methods %}
+    async fn {{ method.name }}(&self, _: Request<{{ method.request }}>) -> GrpcResult<{{ method.reply }}> {
+        todo!()
+    }
+{%- endfor %}
+}

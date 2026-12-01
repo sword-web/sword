@@ -1,0 +1,13 @@
+to: src/{{ module }}/errors.rs
+---
+{% if http %}use sword::web::HttpError;
+{% endif %}{% if grpc %}use sword::grpc::GrpcError;
+{% endif %}use thiserror::Error;
+
+#[derive(Debug, Error{% if http %}, HttpError{% endif %}{% if grpc %}, GrpcError{% endif %})]
+pub enum {{ error_type }} {
+    {% if http %}#[http(code = 404, message = "{{ entity_type }} {id} not found")]
+    {% endif %}{% if grpc %}#[grpc(code = "not_found", message = "{{ entity_type }} {id} not found")]
+    {% endif %}#[error("{{ entity_snake }} {id} not found")]
+    NotFound { id: usize },
+}
