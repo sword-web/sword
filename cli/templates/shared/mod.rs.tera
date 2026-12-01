@@ -1,0 +1,11 @@
+to: src/shared/mod.rs
+---
+{% if errors %}mod errors;
+
+{% endif %}use sword::prelude::*;
+
+{% if errors %}pub use self::errors::{AppError, AppResult};
+
+{% endif %}pub struct SharedModule;
+
+impl Module for SharedModule {}

@@ -1,0 +1,21 @@
+to: src/{{ module }}/{{ name }}.rs
+---
+use serde::Deserialize;
+use sword::prelude::*;
+
+#[config(key = "{{ key }}")]
+#[derive(Debug, Clone, Deserialize)]
+pub struct {{ provider_type }}Config {
+    pub url: String,
+}
+
+#[injectable(provider)]
+pub struct {{ provider_type }} {
+    pub config: {{ provider_type }}Config,
+}
+
+impl {{ provider_type }} {
+    pub fn new(config: {{ provider_type }}Config) -> Self {
+        Self { config }
+    }
+}

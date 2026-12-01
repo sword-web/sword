@@ -1,0 +1,9 @@
+to: config/config.toml
+---
+[application]
+name = "{{ project_name }}"
+environment = "development"
+
+[grpc]
+host = "127.0.0.1"
+port = 50051

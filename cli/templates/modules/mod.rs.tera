@@ -1,0 +1,29 @@
+to: src/{{ module }}/mod.rs
+---
+mod controller;
+mod entity;
+{% if errors %}mod errors;
+{% endif %}mod repository;
+mod service;
+
+use sword::prelude::*;
+
+use self::controller::{{ controller_type }};
+
+pub use self::entity::{{ entity_type }};
+{% if errors %}pub use self::errors::{{ error_type }};
+{% endif %}pub use self::repository::{{ repository_type }};
+pub use self::service::{{ service_type }};
+
+pub struct {{ module_type }};
+
+impl Module for {{ module_type }} {
+    fn register_controllers(controllers: &ControllerRegistry) {
+        controllers.register::<{{ controller_type }}>();
+    }
+
+    fn register_components(components: &ComponentRegistry) {
+        components.register::<{{ repository_type }}>();
+        components.register::<{{ service_type }}>();
+    }
+}

@@ -1,0 +1,6 @@
+to: src/{{ module }}/{{ name }}.rs
+---
+use sword::prelude::*;
+
+#[injectable]
+pub struct {{ component_type }};
