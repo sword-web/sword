@@ -1,4 +1,5 @@
 use std::sync::Arc;
+#[cfg(test)]
 use std::time::Duration;
 
 use serde::{Deserialize, Serialize};
@@ -8,8 +9,12 @@ use sword::events::*;
 use sword::prelude::*;
 use sword::web::*;
 
-use crate::{BASE, ConcurrencyProbe, WEB_ADDR, start_app};
+use crate::ConcurrencyProbe;
 
+#[cfg(test)]
+use crate::{BASE, WEB_ADDR, start_app};
+
+#[cfg(test)]
 const NATS_USER_PASS: &str = r#"
 [events]
 concurrency = 2
@@ -25,6 +30,7 @@ password = "secret"
 ca_file = "nats/certs/ca.pem"
 "#;
 
+#[cfg(test)]
 const NATS_TOKEN: &str = r#"
 [events]
 concurrency = 2
@@ -36,6 +42,7 @@ url = "nats://localhost:4223"
 token = "secret-token"
 "#;
 
+#[cfg(test)]
 const NATS_MTLS: &str = r#"
 [events]
 concurrency = 2
@@ -53,6 +60,7 @@ client_cert = "nats/certs/client.pem"
 client_key = "nats/certs/client-key.pem"
 "#;
 
+#[cfg(test)]
 const NATS_WRONG_PASSWORD: &str = r#"
 [events]
 concurrency = 2
@@ -112,6 +120,7 @@ impl NatsController {
 }
 
 /// Polls `GET /nats/stats` until `expected` handlers have run.
+#[cfg(test)]
 async fn poll_nats_hits(expected: usize) -> usize {
     let mut hits = 0;
 

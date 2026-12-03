@@ -8,13 +8,18 @@ use sword::events::{EventHandlerResult, EventPublish, MemoryEventPublisher, even
 use sword::prelude::*;
 use sword::web::*;
 
-use crate::{BASE, ConcurrencyProbe, EventStore, WEB_ADDR, start_app};
+use crate::{ConcurrencyProbe, EventStore};
 
+#[cfg(test)]
+use crate::{BASE, WEB_ADDR, start_app};
+
+#[cfg(test)]
 const MEMORY: &str = r#"
 [events]
 concurrency = 2
 "#;
 
+#[cfg(test)]
 const TIMEOUT: &str = r#"
 [events]
 concurrency = 1
@@ -26,6 +31,7 @@ num_of_event_retry = 0
 delay_between_event_retry_ms = 0
 "#;
 
+#[cfg(test)]
 const OVERRIDE: &str = r#"
 [events]
 concurrency = 1
@@ -38,6 +44,7 @@ delay_between_event_retry_ms = 0
 handler_timeout_ms = 500
 "#;
 
+#[cfg(test)]
 const NO_TIMEOUT: &str = r#"
 [events]
 concurrency = 1
@@ -167,6 +174,7 @@ impl BurstController {
 }
 
 /// Polls `GET /users/count` until it reaches `expected` or times out.
+#[cfg(test)]
 async fn poll_count(expected: usize) -> usize {
     let mut count = 0;
 
@@ -192,6 +200,7 @@ async fn poll_count(expected: usize) -> usize {
 }
 
 /// Reads `GET /burst/stats` once.
+#[cfg(test)]
 async fn burst_stats() -> (usize, usize) {
     let body = reqwest::get(format!("http://{WEB_ADDR}/burst/stats"))
         .await
@@ -209,6 +218,7 @@ async fn burst_stats() -> (usize, usize) {
 }
 
 /// Polls `GET /burst/stats` until `expected` handlers have run.
+#[cfg(test)]
 async fn poll_burst_stats(expected: usize) -> (usize, usize) {
     let mut stats = (0, 0);
 
