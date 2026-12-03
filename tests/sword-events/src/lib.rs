@@ -1,7 +1,6 @@
-#![cfg(test)]
-
 mod memory;
 mod nats;
+mod nats_load;
 
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::Duration;
@@ -108,24 +107,32 @@ impl Module for TestModule {
         controllers.register::<crate::memory::BurstHandler>();
         controllers.register::<crate::nats::NatsController>();
         controllers.register::<crate::nats::NatsHandler>();
+        controllers.register::<crate::nats_load::LoadController>();
+        controllers.register::<crate::nats_load::LoadHandler>();
     }
 }
 
-/// Builds and runs the full application (web + events) and waits until the web
-/// listener accepts connections.
-pub async fn start_app(toml: &str) -> tokio::task::JoinHandle<()> {
+/// Builds the full application used by the integration tests and the restart
+/// harness.
+pub fn build_app(toml: &str) -> Application {
     let config = Config::builder()
         .add_toml_str(toml)
         .build()
         .expect("config");
 
-    let app = Application::from_config(config)
+    Application::from_config(config)
         .expect("application builder")
         .with_provider(EventStore::new())
         .with_provider(ConcurrencyProbe::new())
         .with_module::<TestModule>()
         .build()
-        .expect("application");
+        .expect("application")
+}
+
+/// Builds and runs the full application (web + events) and waits until the web
+/// listener accepts connections.
+pub async fn start_app(toml: &str) -> tokio::task::JoinHandle<()> {
+    let app = build_app(toml);
 
     let handle = spawn(async move {
         let _ = app.run().await;

@@ -114,3 +114,7 @@ See [CHANGELOG.md](./CHANGELOG.md) for more details.
 ## Contributing
 
 Contributions are welcome! Please open an issue or submit a pull request. See [CONTRIBUTING.md](./CONTRIBUTING.md) for more details.
+
+## Requirements
+
+- Rust 1.95 or newer (MSRV).

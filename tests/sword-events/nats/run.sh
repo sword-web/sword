@@ -50,4 +50,4 @@ for name in "${NAMES[@]}"; do
 done
 
 cd "$DIR/.."
-cargo test -p sword-events-tests -- --ignored
+timeout 15m cargo test -p sword-events-tests -- --ignored --test-threads=1
