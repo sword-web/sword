@@ -33,10 +33,10 @@ sword-core = { workspace = true }
 sword-macros = { workspace = true, features = ["socketio"] }
 sword-web = { workspace = true }
 
-socketioxide = { version = "0.18.9", features = ["extensions", "msgpack"] }
-socketioxide-core = "0.20.0"
-socketioxide-parser-common = "0.17.3"
-socketioxide-parser-msgpack = "0.17.4"
+socketioxide = { version = "0.19.1", features = ["extensions", "msgpack"] }
+socketioxide-core = "0.21.0"
+socketioxide-parser-common = "0.18.0"
+socketioxide-parser-msgpack = "0.18.0"
 
 form_urlencoded = { workspace = true }
 serde_urlencoded = { workspace = true }
