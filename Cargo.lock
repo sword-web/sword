@@ -4885,6 +4885,7 @@ dependencies = [
  "serial_test",
  "sword",
  "tokio",
+ "tokio-stream",
  "tonic",
  "tonic-prost",
  "tonic-prost-build",

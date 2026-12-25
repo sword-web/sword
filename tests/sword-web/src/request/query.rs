@@ -127,6 +127,7 @@ async fn unvalidated_query_test() {
         .with_module::<UserModule>()
         .build()
         .expect("application");
+
     let app = test_server(app);
 
     let response = app.get("/users/simple-query?page=1&limit=5").await;

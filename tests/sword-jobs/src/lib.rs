@@ -1,8 +1,20 @@
+#[cfg(test)]
+mod lifecycle;
+#[cfg(test)]
+mod registration;
+#[cfg(test)]
+mod schedules;
+#[cfg(test)]
+mod support;
+
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::Duration;
 
 use sword::jobs::{JobScheduler, Uuid, repeated};
 use sword::prelude::*;
+
+#[cfg(test)]
+use crate::support::poll_until;
 
 static RUNS: AtomicUsize = AtomicUsize::new(0);
 
@@ -10,7 +22,7 @@ static RUNS: AtomicUsize = AtomicUsize::new(0);
 pub struct TestJob {}
 
 impl TestJob {
-    #[repeated(Duration::from_millis(50))]
+    #[repeated(Duration::from_secs(1))]
     async fn tick(&self, _: Uuid, _: JobScheduler) {
         RUNS.fetch_add(1, Ordering::SeqCst);
     }
@@ -29,10 +41,14 @@ async fn repeated_job_runs() {
 
     let mut scheduler = runtime.start().await.expect("job scheduler should start");
 
-    // The scheduler ticks every 500ms, so allow some slack.
-    tokio::time::sleep(Duration::from_millis(1500)).await;
+    poll_until(
+        || RUNS.load(Ordering::SeqCst) >= 2,
+        Duration::from_secs(4),
+        "repeated job to run twice",
+    )
+    .await;
 
-    assert!(RUNS.load(Ordering::SeqCst) >= 1, "job did not run");
+    assert!(RUNS.load(Ordering::SeqCst) >= 2, "job did not repeat");
 
     scheduler.shutdown().await.unwrap();
 }

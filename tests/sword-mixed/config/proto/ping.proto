@@ -4,10 +4,22 @@ package ping;
 
 service PingService {
   rpc Ping (PingRequest) returns (PingReply);
+  rpc Echo (EchoRequest) returns (EchoReply);
+  rpc PingStream (PingRequest) returns (stream PingReply);
+  rpc PingCollect (stream PingRequest) returns (PingReply);
+  rpc PingChat (stream PingRequest) returns (stream PingReply);
 }
 
 message PingRequest {}
 
 message PingReply {
+  string message = 1;
+}
+
+message EchoRequest {
+  string message = 1;
+}
+
+message EchoReply {
   string message = 1;
 }
