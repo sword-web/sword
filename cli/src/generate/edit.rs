@@ -318,7 +318,7 @@ fn is_public(item: &ItemUse) -> bool {
 fn module_impl(file: &File) -> Option<&ItemImpl> {
     file.items.iter().find_map(|item| match item {
         Item::Impl(item)
-            if item.trait_.as_ref().is_some_and(|(_, path, _)| {
+            if item.trait_.as_ref().is_some_and(|(path, _)| {
                 path.segments
                     .last()
                     .is_some_and(|segment| segment.ident == "Module")
