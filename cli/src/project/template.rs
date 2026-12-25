@@ -32,7 +32,7 @@ impl TemplateCatalog {
                 name: name.to_string(),
             })?;
 
-        let context = Context::from_value(context.clone()).map_err(|source| CliError::Render {
+        let context = Context::from_serialize(context).map_err(|source| CliError::Render {
             name: name.to_string(),
             source,
         })?;
