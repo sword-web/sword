@@ -11,7 +11,9 @@ mod server;
 
 use sword_core::{Config, ConfigFailure, ConfigValidateExt};
 
-pub use self::adapter::DefaultAdapter;
+#[cfg(feature = "adapter-redis")]
+pub use self::adapter::RedisAdapterSection;
+pub use self::adapter::{DefaultAdapter, SocketIoAdapterConfig};
 pub use self::config::{SocketIoParser, SocketIoServerConfig};
 
 pub use self::controller::{
@@ -25,6 +27,9 @@ pub use self::extract::SocketContext;
 pub use self::interceptor::OnConnect;
 
 pub mod prelude {
+    #[cfg(feature = "adapter-redis")]
+    pub use crate::adapter::RedisAdapterSection;
+    pub use crate::adapter::SocketIoAdapterConfig;
     pub use crate::config::{SocketIoParser, SocketIoServerConfig};
     pub use crate::controller::{
         AckSender, Data, DisconnectReason, Event, Extension, HttpExtension, LocalAdapter,

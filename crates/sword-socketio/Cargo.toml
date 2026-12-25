@@ -18,11 +18,13 @@ rustdoc-args = ["--cfg", "docsrs"]
 
 [features]
 default = []
+adapter-redis = ["dep:futures-lite", "dep:socketioxide-redis"]
 validator = ["dep:validator"]
 
 [dependencies]
 axum = { workspace = true }
 bytes = { workspace = true }
+futures-lite = { workspace = true, optional = true }
 inventory = { workspace = true }
 parking_lot = { workspace = true }
 serde = { workspace = true }
@@ -37,6 +39,7 @@ socketioxide = { version = "0.19.2", features = ["extensions", "msgpack"] }
 socketioxide-core = "0.21.1"
 socketioxide-parser-common = "0.18.0"
 socketioxide-parser-msgpack = "0.18.0"
+socketioxide-redis = { version = "0.5", optional = true }
 
 form_urlencoded = { workspace = true }
 serde_urlencoded = { workspace = true }

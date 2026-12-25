@@ -14,6 +14,8 @@ use sword_core::{
     inventory_submit,
 };
 
+use crate::adapter::SocketIoAdapterConfig;
+
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 #[serde(default, rename_all = "kebab-case")]
 pub struct SocketIoServerConfig {
@@ -73,6 +75,9 @@ pub struct SocketIoServerConfig {
     /// Setting it to a higher value will improve performance on heavy read scenarios
     /// but will consume more memory.
     pub ws_read_buffer_size: Option<usize>,
+
+    /// The external adapter configuration.
+    pub adapter: SocketIoAdapterConfig,
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -183,6 +188,8 @@ impl ConfigCheck for SocketIoServerConfig {
             );
         }
 
+        self.adapter.check(&mut problems);
+
         if problems.is_empty() {
             Ok(())
         } else {
@@ -201,8 +208,11 @@ inventory_submit! {[
 
 impl DisplayConfig for SocketIoServerConfig {
     fn display(&self) {
+        let adapter = self.adapter.name();
+
         tracing::debug!(
             target: "sword.socketio.config",
+            adapter,
             ack_timeout = ?self.ack_timeout,
             connect_timeout = ?self.connect_timeout,
             max_buffer_size = ?self.max_buffer_size,

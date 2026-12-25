@@ -4100,9 +4100,13 @@ dependencies = [
  "bytes",
  "engineioxide-core",
  "futures-core",
+ "futures-util",
+ "pin-project-lite",
  "serde",
  "smallvec",
  "thiserror",
+ "tokio",
+ "tracing",
 ]
 
 [[package]]
@@ -4129,6 +4133,27 @@ dependencies = [
  "rmp-serde",
  "serde",
  "socketioxide-core",
+]
+
+[[package]]
+name = "socketioxide-redis"
+version = "0.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "06820d000cd6b892934c13c7fc2323be575788b0c73c1974eb66abfa9218e740"
+dependencies = [
+ "bytes",
+ "futures-core",
+ "futures-util",
+ "pin-project-lite",
+ "redis",
+ "rmp",
+ "rmp-serde",
+ "serde",
+ "smallvec",
+ "socketioxide-core",
+ "thiserror",
+ "tokio",
+ "tracing",
 ]
 
 [[package]]
@@ -4668,6 +4693,7 @@ dependencies = [
  "axum-test",
  "bytes",
  "form_urlencoded",
+ "futures-lite",
  "inventory",
  "parking_lot 0.13.0",
  "serde",
@@ -4676,6 +4702,7 @@ dependencies = [
  "socketioxide-core",
  "socketioxide-parser-common",
  "socketioxide-parser-msgpack",
+ "socketioxide-redis",
  "sword-core",
  "sword-macros",
  "sword-web",

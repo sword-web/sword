@@ -30,6 +30,7 @@ web-swagger-ui = ["sword-web/swagger-ui", "web"]
 web-validator = ["sword-web/validator", "web"]
 
 socketio = ["dep:sword-socketio", "web"]
+socketio-adapter-redis = ["socketio", "sword-socketio/adapter-redis"]
 socketio-validator = ["socketio", "sword-socketio/validator"]
 
 grpc = ["dep:sword-grpc"]
