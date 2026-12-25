@@ -75,8 +75,8 @@ async fn exceed_limit() -> std::result::Result<(), Box<dyn std::error::Error>> {
     assert_eq!(response.status_code(), 413);
 
     assert_eq!(
-        json.message,
-        "The request body exceeds the maximum allowed size by the server".into()
+        json.message.as_ref(),
+        "The request body exceeds the maximum allowed size by the server"
     );
 
     Ok(())
@@ -107,7 +107,7 @@ async fn body_limit_exactly_at_limit() -> std::result::Result<(), Box<dyn std::e
 
     assert_eq!(response.status_code(), 200);
     let json = response.json::<JsonResponseBody>();
-    assert_eq!(json.message, "Hello, Multipart!".into());
+    assert_eq!(json.message.as_ref(), "Hello, Multipart!");
 
     Ok(())
 }
@@ -135,7 +135,7 @@ async fn body_limit_just_under_limit() -> std::result::Result<(), Box<dyn std::e
 
     assert_eq!(response.status_code(), 200);
     let json = response.json::<JsonResponseBody>();
-    assert_eq!(json.message, "Hello, Multipart!".into());
+    assert_eq!(json.message.as_ref(), "Hello, Multipart!");
 
     Ok(())
 }
@@ -165,8 +165,8 @@ async fn body_limit_just_over_limit() -> std::result::Result<(), Box<dyn std::er
     let json = response.json::<JsonResponseBody>();
 
     assert_eq!(
-        json.message,
-        "The request body exceeds the maximum allowed size by the server".into()
+        json.message.as_ref(),
+        "The request body exceeds the maximum allowed size by the server"
     );
 
     Ok(())
@@ -207,8 +207,8 @@ async fn body_limit_multiple_fields_exceed_limit() -> Result<(), Box<dyn std::er
     let json = response.json::<JsonResponseBody>();
 
     assert_eq!(
-        json.message,
-        "The request body exceeds the maximum allowed size by the server".into()
+        json.message.as_ref(),
+        "The request body exceeds the maximum allowed size by the server"
     );
 
     Ok(())
@@ -249,7 +249,7 @@ async fn body_limit_small_fields_within_limit() -> Result<(), Box<dyn std::error
     assert_eq!(response.status_code(), 200);
     let json = response.json::<JsonResponseBody>();
 
-    assert_eq!(json.message, "Hello, Multipart!".into());
+    assert_eq!(json.message.as_ref(), "Hello, Multipart!");
 
     Ok(())
 }

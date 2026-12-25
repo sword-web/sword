@@ -16,7 +16,7 @@ use crate::config::SocketIoServerConfig;
 #[serde(default, rename_all = "kebab-case")]
 pub struct RedisAdapterSection {
     /// Redis connection URL. It must enable RESP3, e.g.
-    /// `redis://127.0.0.1:6379?protocol=RESP3`.
+    /// `redis://127.0.0.1:6379?protocol=resp3`.
     pub url: String,
 
     /// Prefix used for the Redis channels.
@@ -40,15 +40,15 @@ impl RedisAdapterSection {
         if self.url.trim().is_empty() {
             problems.push(
                 ConfigProblem::new("adapter.redis.url", "`url` must not be empty")
-                    .with_hint("Use a URL such as redis://127.0.0.1:6379?protocol=RESP3"),
+                    .with_hint("Use a URL such as redis://127.0.0.1:6379?protocol=resp3"),
             );
         } else if !self.has_resp3_protocol(&self.url) {
             problems.push(
                 ConfigProblem::new(
                     "adapter.redis.url",
-                    "`url` must enable RESP3 with the `protocol=RESP3` query parameter",
+                    "`url` must enable RESP3 with the `protocol=resp3` query parameter",
                 )
-                .with_hint("Use a URL such as redis://127.0.0.1:6379?protocol=RESP3"),
+                .with_hint("Use a URL such as redis://127.0.0.1:6379?protocol=resp3"),
             );
         }
 
@@ -102,7 +102,7 @@ impl RedisAdapterSection {
         url.split_once('?').is_some_and(|(_, query)| {
             query
                 .split('&')
-                .any(|parameter| parameter.eq_ignore_ascii_case("protocol=resp3"))
+                .any(|parameter| parameter == "protocol=resp3" || parameter == "protocol=3")
         })
     }
 }
@@ -125,7 +125,7 @@ impl AdapterBackend for RedisBackend {
                 reason: "the `adapter-redis` feature is enabled but `[socketio.adapter.redis]` was not found",
                 source: "RedisBackend::build_layer",
                 hints: [
-                    "Add a `[socketio.adapter.redis]` section with a `url` such as redis://127.0.0.1:6379?protocol=RESP3",
+                    "Add a `[socketio.adapter.redis]` section with a `url` such as redis://127.0.0.1:6379?protocol=resp3",
                 ],
             }
         })?;

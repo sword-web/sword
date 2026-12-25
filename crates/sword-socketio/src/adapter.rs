@@ -63,7 +63,7 @@ impl SocketIoAdapterConfig {
                     "`[socketio.adapter.redis]` is required when the `adapter-redis` feature is enabled",
                 )
                 .with_hint(
-                    "Add the section with a `url` such as redis://127.0.0.1:6379?protocol=RESP3",
+                    "Add the section with a `url` such as redis://127.0.0.1:6379?protocol=resp3",
                 ),
             );
             return;

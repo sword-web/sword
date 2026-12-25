@@ -1,0 +1,9 @@
+[application]
+name = "Socket.IO Redis adapter tests"
+
+[socketio.adapter.redis]
+url = "redis://127.0.0.1:6379?protocol=resp3"
+prefix = " "
+request-timeout = "0s"
+ack-response-buffer = 0
+stream-buffer = 0

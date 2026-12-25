@@ -1,0 +1,5 @@
+[application]
+name = "Socket.IO Redis adapter tests"
+
+[socketio]
+ping-timeout = "20s"

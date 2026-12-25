@@ -4,6 +4,9 @@ version = "0.1.0"
 edition.workspace = true
 publish = false
 
+[features]
+redis = ["sword/socketio-adapter-redis"]
+
 [dependencies]
 sword = {
     workspace = true,

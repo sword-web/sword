@@ -127,7 +127,7 @@ async fn timeout_boundary_exact() {
     let json = response.json::<JsonResponseBody>();
     assert_eq!(json.code, 408);
     assert!(!json.success);
-    assert_eq!(json.message, "Request Timeout".into());
+    assert_eq!(json.message.as_ref(), "Request Timeout");
 }
 
 #[tokio::test]
@@ -155,7 +155,7 @@ async fn timeout_just_over_limit() {
 
     assert_eq!(json.code, 408);
     assert!(!json.success);
-    assert_eq!(json.message, "Request Timeout".into());
+    assert_eq!(json.message.as_ref(), "Request Timeout");
 }
 
 #[tokio::test]

@@ -1,0 +1,9 @@
+[application]
+name = "Socket.IO Redis adapter tests"
+
+[socketio.adapter.redis]
+url = "redis://127.0.0.1:6379?protocol=resp3"
+prefix = "sword-test"
+request-timeout = "5s"
+ack_response_buffer = 255
+stream-buffer = 1024

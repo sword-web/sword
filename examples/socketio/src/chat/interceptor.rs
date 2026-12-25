@@ -7,7 +7,7 @@ pub struct ChatInterceptor;
 impl OnConnect for ChatInterceptor {
     type Error = String;
 
-    async fn on_connect(&self, socket: SocketContext<LocalAdapter>) -> Result<(), Self::Error> {
+    async fn on_connect(&self, socket: SocketContext) -> Result<(), Self::Error> {
         let Some(cookies) = socket.cookies() else {
             return Err("Missing cookies on connect".into());
         };
