@@ -1,14 +1,17 @@
 #![allow(rustdoc::broken_intra_doc_links)]
 
+mod adapter;
 mod config;
 mod controller;
 mod error;
 mod extract;
 mod integration;
 mod interceptor;
+mod server;
 
 use sword_core::{Config, ConfigFailure, ConfigValidateExt};
 
+pub use self::adapter::DefaultAdapter;
 pub use self::config::{SocketIoParser, SocketIoServerConfig};
 
 pub use self::controller::{
@@ -47,6 +50,7 @@ pub fn validate_config(config: &Config) -> Result<(), ConfigFailure> {
 pub mod internal {
     pub use socketioxide::handler::ConnectHandler;
 
+    pub use crate::adapter::{ActiveBackend, AdapterBackend};
     pub use crate::controller::{
         HandlerRegistrar, SocketEventKind, SocketIoController, SocketIoHandlerRegistrar,
     };

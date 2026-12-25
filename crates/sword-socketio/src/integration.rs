@@ -2,15 +2,15 @@ use std::any::TypeId;
 use std::collections::{HashMap, HashSet};
 
 use axum::{Router, extract::Request, middleware::Next};
-use socketioxide::SocketIo;
-use socketioxide::layer::SocketIoLayer;
 
 use sword_core::DisplayConfig;
 use sword_core::*;
 use sword_web::{WebApplicationConfig, WebExtension, WebExtensionContext, WebExtensionRegistrar};
 
-use crate::config::{SocketIoParser, SocketIoServerConfig, SocketIoServerLayer};
+use crate::adapter::{SocketIo, SocketIoLayer};
+use crate::config::{SocketIoParser, SocketIoServerConfig};
 use crate::controller::{HandlerRegistrar, SocketIoHandlerRegistrar};
+use crate::server::SocketIoServer;
 
 struct SocketIoWebExtension;
 
@@ -80,7 +80,7 @@ impl WebExtension for SocketIoWebExtension {
             socketio_config.req_path = Some(format!("{prefix}/socket.io"));
         }
 
-        let (layer, io) = SocketIoServerLayer::new(&socketio_config);
+        let (layer, io) = SocketIoServer::new(&socketio_config)?.into_parts();
 
         state.insert(io);
         state.insert(layer);

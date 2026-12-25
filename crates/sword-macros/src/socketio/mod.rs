@@ -185,7 +185,10 @@ pub fn expand_controller(controller: &ControllerStruct) -> Result<TokenStream> {
             let handler = base_handler;
             #(#interceptor_applications)*
 
-            io.ns(#namespace, handler);
+            <#ActiveBackend as #AdapterBackend>::wait_for_namespace(
+                io.ns(#namespace, handler),
+                #namespace,
+            )?;
 
             Ok(())
         }

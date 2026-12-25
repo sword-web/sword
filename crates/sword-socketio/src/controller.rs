@@ -7,13 +7,15 @@ use sword_core::{ControllerSpec, Error, State};
 
 use crate::extract::SocketContext;
 
+pub use crate::adapter::{SocketIo, SocketRef};
+
 pub use socketioxide::{
-    ProtocolVersion, SendError, SocketIo, TransportType,
+    ProtocolVersion, SendError, TransportType,
     ack::AckStream,
     adapter::LocalAdapter,
     extract::{
         AckSender, Data, Event, Extension, HttpExtension, MaybeExtension, MaybeHttpExtension,
-        SocketRef, TryData,
+        TryData,
     },
     operators::{BroadcastOperators, ConfOperators},
     socket::DisconnectReason,
