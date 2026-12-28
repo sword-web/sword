@@ -92,6 +92,7 @@ Also gives a set of sub-features for the top-level applications:
 **Socket.IO Features**:
 
 - `socketio-validator`: enables input validation for Socket.IO controllers
+- `socketio-adapter-redis` = enables redis adapter for horizontal scalaling
 
 **Grpc Features**:
 
