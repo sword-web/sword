@@ -275,3 +275,65 @@ async fn trait_object_component_is_injected() {
     assert_eq!(response.status_code(), StatusCode::OK);
     assert_eq!(response.text(), "component");
 }
+
+#[sword::async_trait]
+pub trait AsyncStore: Injectable {
+    async fn name(&self) -> &'static str;
+}
+
+#[injectable(provider, implements = AsyncStore)]
+pub struct AsyncMemoryStore;
+
+#[sword::async_trait]
+impl AsyncStore for AsyncMemoryStore {
+    async fn name(&self) -> &'static str {
+        "async-memory"
+    }
+}
+
+#[injectable]
+pub struct AsyncStoreConsumer {
+    store: Arc<dyn AsyncStore>,
+}
+
+#[controller(kind = Controller::Web, path = "/async-trait-store")]
+pub struct AsyncStoreController {
+    consumer: AsyncStoreConsumer,
+}
+
+impl AsyncStoreController {
+    #[get("/")]
+    async fn get_name(&self) -> String {
+        self.consumer.store.name().await.to_string()
+    }
+}
+
+struct AsyncStoreModule;
+
+impl Module for AsyncStoreModule {
+    async fn register_providers(_: &Config, providers: &ProviderRegistry) {
+        providers.register(AsyncMemoryStore);
+    }
+
+    fn register_components(components: &ComponentRegistry) {
+        components.register::<AsyncStoreConsumer>();
+    }
+
+    fn register_controllers(controllers: &ControllerRegistry) {
+        controllers.register::<AsyncStoreController>();
+    }
+}
+
+#[tokio::test]
+async fn async_trait_object_provider_is_injected() {
+    let app = application_builder()
+        .with_module::<AsyncStoreModule>()
+        .build()
+        .expect("application");
+    let server = test_server(app);
+
+    let response = server.get("/async-trait-store").await;
+
+    assert_eq!(response.status_code(), StatusCode::OK);
+    assert_eq!(response.text(), "async-memory");
+}
