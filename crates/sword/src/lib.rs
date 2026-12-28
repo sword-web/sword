@@ -4,6 +4,7 @@ mod application;
 mod logging;
 pub mod prelude;
 
+pub use async_trait::async_trait;
 pub use sword_core::{Diagnostic, Error, Module, Plugin};
 
 #[cfg(feature = "events")]

@@ -22,6 +22,8 @@ path!(format => ::std::format);
 path!(stringify => ::std::stringify);
 
 path!(State => ::sword::internal::core::State);
+path!(ProviderRegistry => ::sword::internal::core::ProviderRegistry);
+path!(ProviderAliasRegistrar => ::sword::internal::core::ProviderAliasRegistrar);
 path!(Component => ::sword::internal::core::Component);
 path!(Provider => ::sword::internal::core::Provider);
 

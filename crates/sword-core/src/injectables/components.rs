@@ -4,11 +4,11 @@ use std::{
     sync::Arc,
 };
 
-use super::Injectable;
+use super::AnyInjectable;
 use crate::diagnostic::SourceLocation;
 use crate::{DependencyInjectionError, HasDeps, RwMap, State};
 
-type ComponentBuilderFn = Box<dyn Fn(&State) -> Result<Injectable, DependencyInjectionError>>;
+type ComponentBuilderFn = Box<dyn Fn(&State) -> Result<AnyInjectable, DependencyInjectionError>>;
 
 /// Trait for injectable components that can be automatically constructed
 /// by the dependency container with automatic dependency resolution.
@@ -17,12 +17,20 @@ type ComponentBuilderFn = Box<dyn Fn(&State) -> Result<Injectable, DependencyInj
 /// components in the State.
 ///
 /// Use the `#[injectable]` macro to automatically implement this trait.
-pub trait Component: HasDeps {
+pub trait Component: HasDeps + super::Injectable {
     /// Returns where the component was declared, when the `#[injectable]` macro
     /// could capture it.
     fn source_location() -> Option<SourceLocation> {
         None
     }
+
+    /// Returns the interface keys this component is registered under.
+    fn aliases() -> Vec<TypeId> {
+        Vec::new()
+    }
+
+    /// Registers interface aliases for a newly built component.
+    fn register_aliases(_this: Arc<Self>, _state: &State) {}
 }
 
 pub struct ComponentRegistry {
@@ -47,10 +55,19 @@ impl ComponentRegistry {
         let type_name = type_name::<T>();
         let location = T::source_location();
 
+        for alias in T::aliases() {
+            self.dependency_graph.write().insert(alias, vec![type_id]);
+        }
+
         let component_builder = Box::new(move |state: &State| {
-            T::build(state)
-                .map(|instance| Arc::new(instance) as Injectable)
-                .map_err(|e| DependencyInjectionError::build_failed(type_name, e, location))
+            let instance = Arc::new(
+                T::build(state)
+                    .map_err(|e| DependencyInjectionError::build_failed(type_name, e, location))?,
+            );
+
+            T::register_aliases(Arc::clone(&instance), state);
+
+            Ok(instance as AnyInjectable)
         });
 
         self.dependency_graph.write().insert(type_id, T::deps());

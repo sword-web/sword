@@ -46,6 +46,7 @@ jobs = ["dep:sword-jobs"]
 hot-reload = ["dep:dioxus-devtools", "dep:subsecond", "sword-macros/hot-reload"]
 
 [dependencies]
+async-trait = { workspace = true }
 tokio = { workspace = true }
 
 sword-core = { workspace = true }

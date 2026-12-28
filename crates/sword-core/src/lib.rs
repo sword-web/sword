@@ -20,9 +20,12 @@ pub use self::controllers::{
 };
 
 pub use self::diagnostic::*;
+
+#[doc(hidden)]
+pub use self::injectables::ProviderAliasRegistrar;
 pub use self::injectables::{
     Build, Component, ComponentRegistry, DependencyContainer, DependencyInjectionError, HasDeps,
-    Provider, ProviderRegistry,
+    Injectable, Provider, ProviderRegistry,
 };
 
 pub use self::interceptor::{Interceptor, InterceptorRegistrar};
