@@ -2,7 +2,7 @@ use darling::{Error, FromDeriveInput, FromMeta, ast::NestedMeta, util::Flag};
 use proc_macro::TokenStream;
 use proc_macro2::TokenStream as TokenStream2;
 use quote::quote;
-use syn::DeriveInput;
+use syn::{DeriveInput, Path};
 
 use crate::shared::{
     Result, location,
@@ -25,6 +25,9 @@ pub struct Args {
     pub no_derive_clone: Flag,
     pub component: Flag,
     pub provider: Flag,
+
+    #[darling(default)]
+    pub implements: Option<Path>,
 }
 
 impl Args {
@@ -61,8 +64,12 @@ pub fn expand_injectable(attr: TokenStream, item: TokenStream) -> Result<TokenSt
     args.validate()?;
 
     let injectable_impl = match args.kind() {
-        InjectableKind::Provider => generate_provider_trait(&parsed_struct),
-        InjectableKind::Component => generate_component_trait(&parsed_struct),
+        InjectableKind::Provider => {
+            generate_provider_trait(&parsed_struct, args.implements.as_ref())
+        }
+        InjectableKind::Component => {
+            generate_component_trait(&parsed_struct, args.implements.as_ref())
+        }
     };
 
     let clone_impl = if args.derive_clone() {
@@ -82,12 +89,24 @@ pub fn expand_injectable(attr: TokenStream, item: TokenStream) -> Result<TokenSt
     Ok(expanded.into())
 }
 
-fn generate_component_trait(item: &Struct) -> TokenStream2 {
+fn generate_component_trait(item: &Struct, implements: Option<&Path>) -> TokenStream2 {
     let struct_name = &item.ident;
     let location = location::tokens(struct_name.span(), &struct_name.to_string());
 
     let deps_impl = generate_has_deps_impl(struct_name, &item.fields());
     let build_impl = generate_build_impl(struct_name, &item.fields());
+    let aliases_impl = implements.map(|trait_path| {
+        quote! {
+            fn aliases() -> ::std::vec::Vec<#TypeId> {
+                ::std::vec![#TypeId::of::<#Arc<dyn #trait_path>>()]
+            }
+
+            fn register_aliases(this: #Arc<Self>, state: &#State) {
+                let alias: #Arc<dyn #trait_path> = this;
+                state.insert_alias(alias);
+            }
+        }
+    });
 
     quote! {
         #build_impl
@@ -97,14 +116,34 @@ fn generate_component_trait(item: &Struct) -> TokenStream2 {
             fn source_location() -> ::std::option::Option<#DiagnosticSourceLocation> {
                 ::std::option::Option::Some(#location)
             }
+
+            #aliases_impl
         }
     }
 }
 
-fn generate_provider_trait(item: &Struct) -> TokenStream2 {
+fn generate_provider_trait(item: &Struct, implements: Option<&Path>) -> TokenStream2 {
     let struct_name = &item.ident;
+    let alias_registration = implements.map(|trait_path| {
+        quote! {
+            #inventory::submit! {
+                #ProviderAliasRegistrar {
+                    type_id: #TypeId::of::<#struct_name>(),
+                    register: |providers, instance| {
+                        let Ok(instance) = instance.downcast::<#struct_name>() else {
+                            return;
+                        };
+                        let alias: #Arc<dyn #trait_path> = instance;
+                        providers.register_alias(alias);
+                    },
+                }
+            }
+        }
+    });
 
     quote! {
         impl #Provider for #struct_name {}
+
+        #alias_registration
     }
 }

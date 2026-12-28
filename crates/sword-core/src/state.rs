@@ -78,6 +78,12 @@ impl State {
             .insert(TypeId::of::<T>(), Arc::new(state));
     }
 
+    #[doc(hidden)]
+    pub fn insert_alias<T: crate::Injectable + ?Sized>(&self, value: Arc<T>) {
+        let instance: Arc<dyn Any + Send + Sync> = Arc::new(value);
+        self.inner.write().insert(TypeId::of::<Arc<T>>(), instance);
+    }
+
     pub(crate) fn insert_instance(&self, type_id: TypeId, instance: Arc<dyn Any + Send + Sync>) {
         self.inner.write().insert(type_id, instance);
     }

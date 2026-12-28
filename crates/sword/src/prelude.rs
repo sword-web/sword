@@ -1,6 +1,6 @@
 pub use sword_core::{
     Component, ComponentRegistry, Config, ConfigItem, Controller, ControllerRegistry,
-    DependencyInjectionError, Diagnostic, Error, Interceptor, Module, Plugin, Provider,
+    DependencyInjectionError, Diagnostic, Error, Injectable, Interceptor, Module, Plugin, Provider,
     ProviderRegistry, State, sword_error,
 };
 

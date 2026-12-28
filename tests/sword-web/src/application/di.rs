@@ -162,3 +162,116 @@ async fn test_create_task() {
     assert_eq!(task["id"], 1);
     assert_eq!(task["title"], "Task 1");
 }
+
+pub trait StoreName: Injectable {
+    fn name(&self) -> &'static str;
+}
+
+#[injectable(provider, implements = StoreName)]
+pub struct MemoryStoreName;
+
+impl StoreName for MemoryStoreName {
+    fn name(&self) -> &'static str {
+        "memory"
+    }
+}
+
+#[injectable(implements = StoreName)]
+pub struct ComponentStoreName;
+
+impl StoreName for ComponentStoreName {
+    fn name(&self) -> &'static str {
+        "component"
+    }
+}
+
+#[injectable]
+pub struct ProviderStoreConsumer {
+    store: Arc<dyn StoreName>,
+}
+
+#[injectable]
+pub struct ComponentStoreConsumer {
+    store: Arc<dyn StoreName>,
+}
+
+#[controller(kind = Controller::Web, path = "/trait-provider")]
+pub struct ProviderStoreController {
+    consumer: ProviderStoreConsumer,
+}
+
+impl ProviderStoreController {
+    #[get("/")]
+    async fn get_name(&self) -> String {
+        self.consumer.store.name().to_string()
+    }
+}
+
+#[controller(kind = Controller::Web, path = "/trait-component")]
+pub struct ComponentStoreController {
+    consumer: ComponentStoreConsumer,
+}
+
+impl ComponentStoreController {
+    #[get("/")]
+    async fn get_name(&self) -> String {
+        self.consumer.store.name().to_string()
+    }
+}
+
+struct ProviderStoreModule;
+
+impl Module for ProviderStoreModule {
+    async fn register_providers(_: &Config, providers: &ProviderRegistry) {
+        providers.register(MemoryStoreName);
+    }
+
+    fn register_components(components: &ComponentRegistry) {
+        components.register::<ProviderStoreConsumer>();
+    }
+
+    fn register_controllers(controllers: &ControllerRegistry) {
+        controllers.register::<ProviderStoreController>();
+    }
+}
+
+struct ComponentStoreModule;
+
+impl Module for ComponentStoreModule {
+    fn register_components(components: &ComponentRegistry) {
+        components.register::<ComponentStoreName>();
+        components.register::<ComponentStoreConsumer>();
+    }
+
+    fn register_controllers(controllers: &ControllerRegistry) {
+        controllers.register::<ComponentStoreController>();
+    }
+}
+
+#[tokio::test]
+async fn trait_object_provider_is_injected() {
+    let app = application_builder()
+        .with_module::<ProviderStoreModule>()
+        .build()
+        .expect("application");
+    let server = test_server(app);
+
+    let response = server.get("/trait-provider").await;
+
+    assert_eq!(response.status_code(), StatusCode::OK);
+    assert_eq!(response.text(), "memory");
+}
+
+#[tokio::test]
+async fn trait_object_component_is_injected() {
+    let app = application_builder()
+        .with_module::<ComponentStoreModule>()
+        .build()
+        .expect("application");
+    let server = test_server(app);
+
+    let response = server.get("/trait-component").await;
+
+    assert_eq!(response.status_code(), StatusCode::OK);
+    assert_eq!(response.text(), "component");
+}

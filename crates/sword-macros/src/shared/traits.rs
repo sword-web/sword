@@ -57,7 +57,9 @@ pub fn generate_clone_impl(name: &Ident, fields: &[(Ident, Type)]) -> TokenStrea
 /// construction order using topological sorting.
 pub fn generate_has_deps_impl(name: &Ident, fields: &[(Ident, Type)]) -> TokenStream {
     let dep_types = fields.iter().map(|(_, field_type)| {
-        if let Some(inner_type) = extract_arc_inner_type(field_type) {
+        if let Some(inner_type) = extract_arc_inner_type(field_type)
+            && !is_trait_object(inner_type)
+        {
             quote! { #TypeId::of::<#inner_type>() }
         } else {
             quote! { #TypeId::of::<#field_type>() }
@@ -70,6 +72,15 @@ pub fn generate_has_deps_impl(name: &Ident, fields: &[(Ident, Type)]) -> TokenSt
                 vec![#(#dep_types),*]
             }
         }
+    }
+}
+
+fn is_trait_object(ty: &Type) -> bool {
+    match ty {
+        Type::TraitObject(_) => true,
+        Type::Group(group) => is_trait_object(&group.elem),
+        Type::Paren(paren) => is_trait_object(&paren.elem),
+        _ => false,
     }
 }
 
@@ -115,6 +126,11 @@ fn generate_field_extractions(fields: &[(Ident, Type)]) -> TokenStream {
     let extractions =
         fields.iter().map(
             |(field_name, field_type)| match extract_arc_inner_type(field_type) {
+                Some(inner_type) if is_trait_object(inner_type) => {
+                    quote! {
+                        let #field_name = state.get::<#field_type>()?;
+                    }
+                }
                 Some(inner_type) => {
                     quote! {
                         let #field_name = state.borrow::<#inner_type>()?;
