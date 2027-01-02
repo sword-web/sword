@@ -68,12 +68,12 @@ impl UsersController {
 
 ## Application Features
 
-Sword provides a set of application types based on cargo features: 
+Sword provides a set of application types based on cargo features:
 
 - `web`: enables the web application type
 - `socketio`: enables Socket.IO controllers for web applications (implies `web`)
 - `grpc`: enables the gRPC application type
-- `events`: enables event handling application primitives 
+- `events`: enables event handling application primitives
 - `jobs`: enables cron/repeated/once job scheduling
 
 Also gives a set of sub-features for the top-level applications:
@@ -92,7 +92,7 @@ Also gives a set of sub-features for the top-level applications:
 **Socket.IO Features**:
 
 - `socketio-validator`: enables input validation for Socket.IO controllers
-- `socketio-adapter-redis` = enables redis adapter for horizontal scalaling
+- `socketio-adapter-redis`: enables the Redis adapter for horizontal scaling
 
 **Grpc Features**:
 
