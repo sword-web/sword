@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.0](https://github.com/sword-web/sword/compare/sword-events-v0.7.0...sword-events-v0.8.0) - 2027-01-02
+
+### Other
+
+- *(readme)* fix Redis adapter feature entry
+- added socketio-adapter-redis feature
+- *(readme)* declare the MSRV
+
 ## [0.7.0](https://github.com/sword-web/sword/compare/sword-events-v0.6.1...sword-events-v0.7.0) - 2026-11-29
 
 ### Added
