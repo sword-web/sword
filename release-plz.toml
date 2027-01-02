@@ -58,5 +58,10 @@ release = false
 publish = false
 
 [[package]]
+name = "sword-cli"
+release = false
+publish = false
+
+[[package]]
 name = "sword-events"
 publish_all_features = true
