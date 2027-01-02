@@ -319,7 +319,7 @@ jobs:
         run: cargo test -p sword-socketio-tests
 
       - name: Run tests (sword-socketio-tests with Redis adapter)
-        run: cargo test -p sword-socketio-tests --features redis redis:: -- --test-threads=1
+        run: "cargo test -p sword-socketio-tests --features redis redis:: -- --test-threads=1"
 
       - name: Build docs (sword-socketio)
         env:
