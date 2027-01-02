@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.0](https://github.com/sword-web/sword/compare/sword-socketio-v0.7.0...sword-socketio-v0.8.0) - 2027-01-02
+
+### Added
+
+- *(socketio)* add opt-in Redis adapter
+
+### Other
+
+- *(readme)* fix Redis adapter feature entry
+- added socketio-adapter-redis feature
+- *(socketio)* cover Redis adapter integration
+- *(socketio)* abstract adapter backend
+- *(deps)* bump the dependencies group across 1 directory with 25 updates
+- *(readme)* declare the MSRV
+
 ## [0.7.0](https://github.com/sword-web/sword/compare/sword-socketio-v0.6.1...sword-socketio-v0.7.0) - 2026-11-29
 
 ### Added
